@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Portfolio – Interactive Hero</title>
+    <meta name="description"
+        content="Personal portfolio with an organic cursor‑reveal hero effect, about, projects, skills and contact sections.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Google Font – Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="theme-dark">
+
+    <!-- -------------------------------------------------
+       HERO (HOME)
+       ------------------------------------------------- -->
+    <section id="hero" class="hero">
+        <img src="assets/portfolio_portrait.jpg" alt="Arya K. Reality portrait" class="hero-img hero-base">
+        <canvas id="maskCanvas" class="hero-mask-canvas"></canvas>
+        <img src="assets/portfolio_portrait_cyber.jpg" alt="Arya K. Cyber portrait" class="hero-img hero-masked" aria-hidden="true">
+        <div class="hero-content">
+            <h1>Arya K.</h1>
+            <p>Fullstack Systems Engineer • Creative Technologist</p>
+            <a href="#contact" class="btn-primary">Get in Touch</a>
+        </div>
+    </section>
+
+    <!-- -------------------------------------------------
+       ABOUT
+       ------------------------------------------------- -->
+    <section id="about" class="section">
+        <h2>About Me</h2>
+        <div class="about-content-full">
+            <p>
+                Hi, I'm <strong>Arya K.</strong> — a passionate Fullstack Systems Engineer &amp; Creative Developer dedicated to bridging the boundary between high-throughput backend APIs and silky-smooth interactive frontend graphics.
+            </p>
+            <p>
+                My stack pairs the rock-solid reliability of Django &amp; SQLite for persistent data models and RESTful services with modern reactive interfaces, hardware-accelerated Canvas shaders, and organic liquid reveal mechanics.
+            </p>
+        </div>
+    </section>
+
+    <!-- -------------------------------------------------
+       PROJECTS
+       ------------------------------------------------- -->
+    <section id="projects" class="section">
+        <h2>Projects</h2>
+        <div class="grid">
+            <!-- 6 placeholder cards -->
+            {% for i in range(6) %}
+            <article class="card">
+                <div class="card-media">
+                    <img src="https://picsum.photos/seed/{{i}}/400/300" alt="Project {{i}}">
+                </div>
+                <div class="card-body">
+                    <h3>Project {{i}}</h3>
+                    <p>Short description of the project. It showcases a key skill or technology.</p>
+                    <a href="#" class="btn-ghost">View Details</a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- -------------------------------------------------
+       SKILLS
+       ------------------------------------------------- -->
+    <section id="skills" class="section">
+        <h2>Skills</h2>
+        <div class="skill-list">
+            <!-- placeholder icons (use any icon set later) -->
+            <div class="skill-item"><span>HTML5</span></div>
+            <div class="skill-item"><span>CSS3</span></div>
+            <div class="skill-item"><span>JavaScript</span></div>
+            <div class="skill-item"><span>React</span></div>
+            <div class="skill-item"><span>GSAP</span></div>
+            <div class="skill-item"><span>Node.js</span></div>
+        </div>
+    </section>
+
+    <!-- -------------------------------------------------
+       CONTACT
+       ------------------------------------------------- -->
+    <section id="contact" class="section">
+        <h2>Contact</h2>
+        <form class="contact-form" onsubmit="return false;">
+            <input type="text" placeholder="Your name" required>
+            <input type="email" placeholder="Your email" required>
+            <textarea rows="4" placeholder="Your message" required></textarea>
+            <button type="submit" class="btn-primary">Send</button>
+        </form>
+    </section>
+
+    <!-- -------------------------------------------------
+       FOOTER
+       ------------------------------------------------- -->
+    <footer class="footer">
+        <p>© 2026 Arya K. • All rights reserved.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="hero.js" defer></script>
+    <script src="main.js" defer></script>
+</body>
+
+</html>
